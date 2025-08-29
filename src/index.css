@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dream Journal Alarm App Design System
+Dreamy, ethereal colors inspired by twilight and dreams
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dream-inspired background gradients */
+    --background: 248 100% 97%;
+    --foreground: 258 25% 15%;
+
+    /* Card system with dreamy transparency */
+    --card: 250 100% 98%;
+    --card-foreground: 258 25% 15%;
+
+    --popover: 250 100% 98%;
+    --popover-foreground: 258 25% 15%;
+
+    /* Dreamy purple primary palette */
+    --primary: 258 100% 65%;
+    --primary-foreground: 250 100% 98%;
+    --primary-glow: 268 100% 75%;
+
+    /* Soft twilight secondary */
+    --secondary: 240 60% 88%;
+    --secondary-foreground: 258 25% 15%;
+
+    /* Muted dream tones */
+    --muted: 245 45% 92%;
+    --muted-foreground: 245 15% 55%;
+
+    /* Soft accent colors */
+    --accent: 275 80% 85%;
+    --accent-foreground: 258 25% 15%;
+
+    /* Gentle destructive */
+    --destructive: 350 70% 65%;
+    --destructive-foreground: 250 100% 98%;
+
+    /* Subtle borders and inputs */
+    --border: 245 30% 88%;
+    --input: 245 30% 92%;
+    --ring: 258 100% 65%;
+
+    --radius: 1rem;
+
+    /* Dream-specific design tokens */
+    --gradient-dream: linear-gradient(135deg, hsl(258 100% 65%), hsl(268 100% 75%), hsl(280 80% 80%));
+    --gradient-twilight: linear-gradient(180deg, hsl(248 100% 97%), hsl(240 60% 88%));
+    --gradient-alarm: linear-gradient(45deg, hsl(275 80% 85%), hsl(258 100% 65%));
+    
+    /* Dreamy shadows */
+    --shadow-dream: 0 20px 40px -10px hsl(258 100% 65% / 0.3);
+    --shadow-gentle: 0 4px 20px hsl(245 30% 88% / 0.5);
+    --shadow-glow: 0 0 30px hsl(268 100% 75% / 0.4);
+
+    /* Animation timing */
+    --transition-dreamy: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-gentle: all 0.3s ease-out;
+
+    /* Sidebar (keeping minimal) */
+    --sidebar-background: 250 100% 98%;
+    --sidebar-foreground: 258 25% 15%;
+    --sidebar-primary: 258 100% 65%;
+    --sidebar-primary-foreground: 250 100% 98%;
+    --sidebar-accent: 245 45% 92%;
+    --sidebar-accent-foreground: 258 25% 15%;
+    --sidebar-border: 245 30% 88%;
+    --sidebar-ring: 258 100% 65%;
+  }
+
+  .dark {
+    /* Dark mode: Deep night sky with gentle purples */
+    --background: 258 25% 8%;
+    --foreground: 250 100% 95%;
+
+    --card: 258 20% 12%;
+    --card-foreground: 250 100% 95%;
+
+    --popover: 258 20% 12%;
+    --popover-foreground: 250 100% 95%;
+
+    --primary: 268 100% 75%;
+    --primary-foreground: 258 25% 8%;
+    --primary-glow: 280 80% 85%;
+
+    --secondary: 258 15% 18%;
+    --secondary-foreground: 250 100% 95%;
+
+    --muted: 258 10% 15%;
+    --muted-foreground: 245 15% 65%;
+
+    --accent: 275 60% 25%;
+    --accent-foreground: 250 100% 95%;
+
+    --destructive: 350 70% 55%;
+    --destructive-foreground: 250 100% 95%;
+
+    --border: 258 15% 20%;
+    --input: 258 15% 18%;
+    --ring: 268 100% 75%;
+
+    /* Dark mode gradients */
+    --gradient-dream: linear-gradient(135deg, hsl(268 100% 75%), hsl(280 80% 85%), hsl(290 70% 80%));
+    --gradient-twilight: linear-gradient(180deg, hsl(258 25% 8%), hsl(258 15% 18%));
+    --gradient-alarm: linear-gradient(45deg, hsl(275 60% 25%), hsl(268 100% 75%));
+    
+    --shadow-dream: 0 20px 40px -10px hsl(268 100% 75% / 0.4);
+    --shadow-gentle: 0 4px 20px hsl(258 15% 20% / 0.8);
+    --shadow-glow: 0 0 30px hsl(280 80% 85% / 0.3);
+
+    --sidebar-background: 258 20% 12%;
+    --sidebar-foreground: 250 100% 95%;
+    --sidebar-primary: 268 100% 75%;
+    --sidebar-primary-foreground: 258 25% 8%;
+    --sidebar-accent: 258 10% 15%;
+    --sidebar-accent-foreground: 250 100% 95%;
+    --sidebar-border: 258 15% 20%;
+    --sidebar-ring: 268 100% 75%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-background to-secondary/30 text-foreground min-h-screen overflow-x-hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  /* Custom scrollbar for dreamy feel */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.5);
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.8);
+  }
+}
